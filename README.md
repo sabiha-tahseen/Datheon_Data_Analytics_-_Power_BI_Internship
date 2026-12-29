@@ -1,40 +1,31 @@
-# Datheon Data Analytics & Power BI Internship
+# Superstore Sales Analysis Using SQL
 
-## About
-This repository contains the projects completed as part of the Datheon Data Analytics & Power BI Internship.
+## Objective
+Clean the Superstore sales CSV, load it into SQLite, and answer ten business questions using SQL.
 
-## Project 1: Superstore Sales Data Analysis
+## Tools
+- Python 3
+- pandas
+- SQLite
+- SQL (JOIN, GROUP BY, HAVING, CTEs, window functions)
 
-### Objective
-To analyze customer purchase volume, monthly sales trends, product category revenue, regional performance, customer segments, and discount sensitivity.
+## Project files
+- `superstore_sales.csv` — original supplied dataset
+- `load.py` — cleans the source data and creates `shop.db`
+- `shop.db` — SQLite database with `customers` and `sales` tables
+- `questions.sql` — ten business questions and their SQL queries
+- `report.md` — results and one-sentence business interpretations
 
-### Tools & Technologies
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Jupyter Notebook
+## Run the project
+1. Install Python 3.
+2. Install pandas: `python -m pip install pandas`
+3. Keep `superstore_sales.csv` in this folder.
+4. Run: `python load.py`
+5. Open `shop.db` using DB Browser for SQLite or the SQLite extension in VS Code.
+6. Run the queries in `questions.sql`.
 
-### Key Analysis
-- Data cleaning and preprocessing
-- Monthly sales trend analysis
-- Category-wise revenue and profit analysis
-- Region-wise sales analysis
-- Customer segment analysis
-- Discount vs. profit analysis
+## Data preparation
+The supplied CSV contains blank/non-sales appended rows and repeated rows. The loader removes fully blank rows and exact duplicates, then retains valid sales records with valid dates and numeric sales/profit fields. Customer information is stored separately and linked to sales using `customer_id`.
 
-### Business Insights
-Identified five executive business takeaways based on the dataset to support business decision-making.
-
-### Project Files
-- `superstore_sales.csv` – Dataset
-- `Superstore_Sales_Data_Analysis.ipynb` – Complete analysis and visualizations
-- `screenshots/` – Project visualization screenshots
-
-## Internship
-**Organization:** Datheon
-
-**Domain:** Data Analytics & Power BI
-
-More projects will be added as the internship progresses.
+## Notes
+The report results are based on the supplied dataset. Currency values are shown in USD, as the dataset represents the US Superstore.
